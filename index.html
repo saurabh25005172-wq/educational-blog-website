@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TechTalks Blog</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+    header, footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .meta {
+      font-size: 0.9em;
+      color: #555;
+      margin-bottom: 10px;
+    }
+    .tags span, .categories span {
+      background: #ddd;
+      padding: 5px 10px;
+      margin-right: 5px;
+      border-radius: 5px;
+      font-size: 0.85em;
+    }
+    .comment-box {
+      margin-top: 30px;
+    }
+    .comment {
+      background: #eee;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>TechTalks Blog</h1>
+  <p>Insights and updates on the latest in technology</p>
+</header>
+
+<div class="container">
+  <article>
+    <h2>The Rise of Quantum Computing</h2>
+    <div class="meta">Published on November 8, 2025 by Admin</div>
+    <div class="categories"><strong>Categories:</strong> <span>Computing</span> <span>Innovation</span></div>
+    <div class="tags"><strong>Tags:</strong> <span>#Quantum</span> <span>#TechFuture</span> <span>#AI</span></div>
+    <p>
+      Quantum computing is set to revolutionize how we solve complex problems. Unlike classical computers,
+      quantum machines use qubits that can represent multiple states simultaneously, enabling massive parallelism.
+    </p>
+  </article>
+
+  <section class="comment-box">
+    <h3>Leave a Comment</h3>
+    <form id="commentForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <textarea id="commentText" placeholder="Your Comment" rows="4" required></textarea>
+      <button type="submit">Post Comment</button>
+    </form>
+    <div id="comments"></div>
+  </section>
+</div>
+
+<footer>
+  <p>&copy; 2025 TechTalks Blog. All rights reserved.</p>
+</footer>
+
+<script>
+  document.getElementById("commentForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const text = document.getElementById("commentText").value.trim();
+    if (name && text) {
+      const commentSection = document.getElementById("comments");
+      const newComment = document.createElement("div");
+      newComment.classList.add("comment");
+      newComment.innerHTML = `<strong>${name}</strong><p>${text}</p>`;
+      commentSection.appendChild(newComment);
+      document.getElementById("commentForm").reset();
+    }
+  });
+</script>
+
+</body>
+</html>
